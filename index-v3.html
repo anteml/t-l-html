@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Говорящие Уроки — обучение со скоростью мысли</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#7C3AED;
+  --primary-glow:rgba(124,58,237,.5);
+  --secondary:#06D6A0;
+  --secondary-glow:rgba(6,214,160,.5);
+  --accent:#FF6B6B;
+  --bg:#0F0A1E;
+  --bg-card:rgba(255,255,255,.04);
+  --bg-card-hover:rgba(255,255,255,.08);
+  --text:#F0ECFF;
+  --text-dim:rgba(240,236,255,.65);
+  --radius:16px;
+  --blur:blur(24px);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.6;font-size:16px;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(ellipse at 20% 0%,rgba(124,58,237,.15) 0%,transparent 50%),
+              radial-gradient(ellipse at 80% 100%,rgba(6,214,160,.1) 0%,transparent 50%),
+              radial-gradient(ellipse at 50% 50%,rgba(255,107,107,.06) 0%,transparent 60%);
+  pointer-events:none;
+}
+a{color:inherit;text-decoration:none}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* Floating particles (CSS only) */
+.particles{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.particle{
+  position:absolute;border-radius:50%;
+  animation:float 8s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-40px) scale(1.3)}
+}
+.particle:nth-child(1){width:6px;height:6px;left:10%;top:20%;background:rgba(124,58,237,.4);animation-delay:0s}
+.particle:nth-child(2){width:4px;height:4px;left:30%;top:60%;background:rgba(6,214,160,.4);animation-delay:-2s}
+.particle:nth-child(3){width:8px;height:8px;left:55%;top:30%;background:rgba(255,107,107,.3);animation-delay:-4s}
+.particle:nth-child(4){width:5px;height:5px;left:70%;top:50%;background:rgba(124,58,237,.35);animation-delay:-6s}
+.particle:nth-child(5){width:3px;height:3px;left:85%;top:15%;background:rgba(6,214,160,.5);animation-delay:-3s}
+.particle:nth-child(6){width:7px;height:7px;left:15%;top:75%;background:rgba(255,107,107,.3);animation-delay:-5s}
+
+/* Header */
+.header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(15,10,30,.85);backdrop-filter:var(--blur);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  padding:14px 0;
+}
+.header .container{display:flex;align-items:center;justify-content:space-between}
+.header-logo{
+  font-size:1.2rem;font-weight:800;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.header-nav{display:flex;gap:28px;font-size:.9rem;font-weight:500}
+.header-nav a{opacity:.7;transition:all .2s}
+.header-nav a:hover{opacity:1;text-shadow:0 0 8px rgba(255,255,255,.3)}
+
+/* Hero */
+.hero{
+  position:relative;padding:120px 0 100px;text-align:center;
+  background:radial-gradient(ellipse at center,rgba(124,58,237,.12) 0%,transparent 60%);
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 20px;border-radius:100px;
+  background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.3);
+  font-size:.85rem;margin-bottom:28px;
+}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--secondary);animation:pulse-dot 2s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{
+  font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.15;margin-bottom:20px;
+  background:linear-gradient(135deg,var(--text) 0%,var(--secondary) 50%,var(--primary) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{font-size:clamp(1rem,2vw,1.25rem);max-width:700px;margin:0 auto 36px;color:var(--text-dim);line-height:1.5}
+.hero-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:16px 36px;border-radius:12px;font-weight:700;font-size:1rem;
+  border:none;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;text-align:center;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--secondary),#0DAD8A);
+  color:#0F0A1E;box-shadow:0 0 30px var(--secondary-glow);
+}
+.btn-primary:hover{box-shadow:0 0 50px var(--secondary-glow);transform:translateY(-2px)}
+.btn-glow{
+  background:rgba(255,255,255,.05);color:var(--text);
+  border:1px solid rgba(255,255,255,.15);
+  backdrop-filter:var(--blur);
+}
+.btn-glow:hover{border-color:var(--primary);box-shadow:0 0 25px var(--primary-glow)}
+.btn-sm{padding:10px 24px;font-size:.9rem}
+.btn-dark{background:rgba(255,255,255,.08);color:var(--text);border:1px solid rgba(255,255,255,.06)}
+.btn-dark:hover{border-color:var(--secondary);box-shadow:0 0 20px var(--secondary-glow)}
+.btn-warn{background:linear-gradient(135deg,#F59E0B,#D97706);color:#0F0A1E;box-shadow:0 0 25px rgba(245,158,11,.4)}
+.btn-warn:hover{box-shadow:0 0 40px rgba(245,158,11,.6);transform:translateY(-2px)}
+.btn-muted{background:rgba(255,255,255,.04);color:rgba(240,236,255,.4);border:1px solid rgba(255,255,255,.06);cursor:default}
+
+/* Sections */
+section{padding:100px 0;position:relative}
+.section-header{text-align:center;margin-bottom:56px}
+.section-label{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.1em;
+  color:var(--secondary);margin-bottom:12px;text-transform:uppercase;
+}
+.section-title{
+  font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:900;line-height:1.2;
+}
+.gradient-text{
+  background:linear-gradient(135deg,var(--text) 30%,var(--secondary));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+
+/* Problem */
+.problem{
+  background:linear-gradient(180deg,transparent,rgba(124,58,237,.04),transparent);
+}
+.problem p{max-width:700px;margin:0 auto 24px;font-size:1.1rem;color:var(--text-dim);line-height:1.6}
+.problem .section-title{color:var(--text)}
+
+/* Method */
+.method-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.method-card{
+  background:var(--bg-card);border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--radius);padding:32px 24px;
+  transition:all .4s;position:relative;overflow:hidden;
+  backdrop-filter:var(--blur);
+}
+.method-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  opacity:0;transition:opacity .4s;
+}
+.method-card:hover{background:var(--bg-card-hover);border-color:rgba(255,255,255,.1);transform:translateY(-4px)}
+.method-card:hover::before{opacity:1}
+.method-card .emoji{font-size:2.4rem;margin-bottom:16px;display:block;filter:grayscale(0)}
+.method-card h3{font-size:1.1rem;font-weight:800;margin-bottom:10px;color:var(--text)}
+.method-card p{font-size:.9rem;color:var(--text-dim);line-height:1.6}
+
+/* Catalog */
+.catalog{background:linear-gradient(180deg,transparent,rgba(6,214,160,.04),transparent)}
+.catalog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.catalog-card{
+  background:var(--bg-card);border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--radius);padding:28px 22px;
+  backdrop-filter:var(--blur);transition:all .4s;
+  display:flex;flex-direction:column;
+}
+.catalog-card:hover{background:var(--bg-card-hover);border-color:rgba(255,255,255,.12);transform:translateY(-2px)}
+.catalog-card .card-image{
+  width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;margin-bottom:16px;
+}
+.card-image.green{background:rgba(6,214,160,.12);color:var(--secondary)}
+.card-image.amber{background:rgba(245,158,11,.12);color:#F59E0B}
+.card-image.purple{background:rgba(124,58,237,.12);color:var(--primary)}
+.card-image.red{background:rgba(255,107,107,.12);color:var(--accent)}
+.status{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;
+  border-radius:100px;font-size:.75rem;font-weight:700;margin-bottom:12px;width:fit-content;
+}
+.status-go{background:rgba(6,214,160,.12);color:var(--secondary)}
+.status-beta{background:rgba(245,158,11,.12);color:#F59E0B}
+.status-soon{background:rgba(255,255,255,.05);color:rgba(240,236,255,.4)}
+.catalog-card h3{font-size:1.05rem;font-weight:800;margin-bottom:8px}
+.catalog-card p{font-size:.88rem;color:var(--text-dim);flex:1;margin-bottom:16px;line-height:1.5}
+.catalog-card .btn{width:100%;text-align:center}
+
+/* Trust */
+.trust{text-align:center}
+.trust-highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:48px 0}
+.trust-stat{text-align:center;padding:24px}
+.trust-stat .number{
+  font-size:2.8rem;font-weight:900;margin-bottom:4px;
+  background:linear-gradient(135deg,var(--secondary),var(--primary));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.trust-stat .label{font-size:.9rem;color:var(--text-dim)}
+.trust-quote{max-width:700px;margin:0 auto;font-size:1.1rem;color:var(--text-dim);line-height:1.7}
+
+/* Footer */
+.footer{
+  text-align:center;padding:80px 0 40px;
+  background:linear-gradient(0deg,rgba(124,58,237,.06),transparent 50%);
+}
+.footer h2{font-size:clamp(1.4rem,3vw,2rem);font-weight:900;margin-bottom:16px}
+.footer .subtitle{max-width:600px;margin:0 auto 32px;color:var(--text-dim);font-size:1rem}
+.footer-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:56px}
+.footer-form{
+  max-width:480px;margin:0 auto;padding:32px;
+  background:var(--bg-card);border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--radius);backdrop-filter:var(--blur);
+}
+.footer-form h3{font-size:1.05rem;margin-bottom:16px;color:var(--text)}
+.footer-form-row{display:flex;gap:8px}
+.footer-form input{
+  flex:1;padding:14px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.05);color:var(--text);font-size:1rem;
+}
+.footer-form input::placeholder{color:rgba(240,236,255,.3)}
+.footer-form input:focus{outline:none;border-color:var(--secondary);box-shadow:0 0 20px var(--secondary-glow)}
+.footer-bottom{
+  margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.06);
+  font-size:.85rem;color:rgba(240,236,255,.35);
+}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s ease-out}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* Nav toggle */
+.nav-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer;padding:4px}
+
+/* Glow line separator */
+.glow-sep{width:80px;height:3px;margin:0 auto 40px;border-radius:2px;background:linear-gradient(90deg,var(--primary),var(--secondary))}
+
+/* Responsive */
+@media(max-width:900px){
+  .method-grid{grid-template-columns:repeat(2,1fr)}
+  .catalog-grid{grid-template-columns:repeat(2,1fr)}
+  .trust-highlights{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:600px){
+  section{padding:60px 0}
+  .hero{padding:80px 0 60px}
+  .nav-toggle{display:block}
+  .header-nav{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(15,10,30,.95);backdrop-filter:var(--blur);flex-direction:column;padding:16px 24px;gap:14px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .header-nav.open{display:flex}
+  .method-grid{grid-template-columns:1fr}
+  .catalog-grid{grid-template-columns:1fr}
+  .trust-highlights{grid-template-columns:1fr}
+  .hero-buttons{flex-direction:column;align-items:stretch}
+  .hero-buttons .btn{text-align:center}
+  .footer-form-row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="particles">
+  <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+  <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+</div>
+
+<header class="header">
+  <div class="container">
+    <div class="header-logo">Говорящие Уроки</div>
+    <button class="nav-toggle" onclick="document.querySelector('.header-nav').classList.toggle('open')" aria-label="Меню">☰</button>
+    <nav class="header-nav">
+      <a href="#top">Главная</a>
+      <a href="#method">Метод</a>
+      <a href="#catalog">Тренажёры</a>
+      <a href="#trust">Наука</a>
+      <a href="#footer">Поддержать</a>
+    </nav>
+  </div>
+</header>
+
+<section id="top" class="hero">
+  <div class="container">
+    <div class="hero-badge reveal">
+      <span class="dot"></span> Платформа интерактивного наставничества
+    </div>
+    <h1 class="reveal">Навык вместо теории.<br>Результат вместо чтения.</h1>
+    <p class="reveal reveal-delay-1">Интерактивные «говорящие» тренажёры, которые ведут вас за руку. Голосовой наставник объясняет, пока вы действуете — от правильной речи до бытового ремонта.</p>
+    <div class="hero-buttons reveal reveal-delay-2">
+      <a href="#catalog" class="btn btn-primary">ВЫБРАТЬ ТРЕНАЖЁР</a>
+      <a href="#method" class="btn btn-glow">КАК ЭТО РАБОТАЕТ?</a>
+    </div>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Проблема</div>
+      <h2 class="section-title">Знакомо?</h2>
+    </div>
+    <p class="reveal reveal-delay-1" style="text-align:center">Ваш ребёнок часами играет в Roblox или Minecraft. Вы беспокоитесь о трате времени и «клиповом» мышлении. А взрослым некогда читать учебники ради прикладного навыка.</p>
+    <p class="reveal reveal-delay-2" style="text-align:center">Мы берём этот игровой драйв и направляем его на пользу. Превращаем экранное время из «залипания» — в развитие нейронных связей.</p>
+  </div>
+</section>
+
+<section id="method">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Методика</div>
+      <h2 class="section-title gradient-text">Обучение со скоростью мысли</h2>
+    </div>
+    <div class="glow-sep reveal"></div>
+    <div class="method-grid">
+      <div class="method-card reveal">
+        <span class="emoji">🎯</span>
+        <h3>Сначала практика</h3>
+        <p>Вы сразу получаете задачу. Мозг включается в поиск решения — и именно в этот момент он максимально готов усваивать знания.</p>
+      </div>
+      <div class="method-card reveal reveal-delay-1">
+        <span class="emoji">🎧</span>
+        <h3>Голосовой наставник</h3>
+        <p>Глаза следят за экраном, уши получают пояснения. Концентрация × 2 — ноль переключений внимания.</p>
+      </div>
+      <div class="method-card reveal reveal-delay-2">
+        <span class="emoji">💡</span>
+        <h3>Умные подсказки</h3>
+        <p>Не получается? Система даёт мягкую наводку. Мы ведём вас, пока вы не скажете: «Я сам это сделал!».</p>
+      </div>
+      <div class="method-card reveal reveal-delay-3">
+        <span class="emoji">😂</span>
+        <h3>Юмор для памяти</h3>
+        <p>Здоровый юмор и яркие образы. Эмоция — это «клей» для памяти. Информация запоминается надолго.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="catalog" class="catalog">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Каталог</div>
+      <h2 class="section-title gradient-text">Что будем осваивать сегодня?</h2>
+    </div>
+    <div class="catalog-grid">
+      <div class="catalog-card reveal">
+        <div class="card-image green">🎤</div>
+        <span class="status status-go">🟢 Доступно сейчас</span>
+        <h3>Логопедия и дикция</h3>
+        <p>Отработка звуков и чистоты речи в игровом формате. Управляйте игрой с помощью своего голоса.</p>
+        <a href="#" class="btn btn-primary btn-sm">НАЧАТЬ ЗАНЯТИЕ</a>
+      </div>
+      <div class="catalog-card reveal reveal-delay-1">
+        <div class="card-image amber">🧮</div>
+        <span class="status status-beta">🟡 Бета-тест</span>
+        <h3>Скоростная арифметика</h3>
+        <p>Математические дриллы для детей и взрослых. Тренировка счёта без бумаги и кнопок.</p>
+        <a href="#" class="btn btn-warn btn-sm">ПОПРОБОВАТЬ</a>
+      </div>
+      <div class="catalog-card reveal reveal-delay-2">
+        <div class="card-image purple">🌍</div>
+        <span class="status status-soon">⏳ В разработке</span>
+        <h3>Иностранные языки</h3>
+        <p>Наработка языковых конструкций до автоматизма. Учимся говорить, а не переводить.</p>
+        <a href="#footer" class="btn btn-muted btn-sm">ПРЕДЗАПИСЬ</a>
+      </div>
+      <div class="catalog-card reveal reveal-delay-3">
+        <div class="card-image red">🔧</div>
+        <span class="status status-soon">⏳ Скоро</span>
+        <h3>Бытовые навыки</h3>
+        <p>Интерактивные инструкции: от починки велосипеда до замены смесителя. Слушай и делай.</p>
+        <a href="#footer" class="btn btn-muted btn-sm">ПРЕДЗАПИСЬ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trust" class="trust">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Фундамент</div>
+      <h2 class="section-title">Наука, а не гадание</h2>
+    </div>
+    <div class="trust-highlights">
+      <div class="trust-stat reveal">
+        <div class="number">×2</div>
+        <div class="label">Рост концентрации<br>с голосовым наставником</div>
+      </div>
+      <div class="trust-stat reveal reveal-delay-1">
+        <div class="number">∞</div>
+        <div class="label">Вариаций подсказок<br>проверено учителями</div>
+      </div>
+      <div class="trust-stat reveal reveal-delay-2">
+        <div class="number">~70</div>
+        <div class="label">Лет назад создан метод<br>Гальперина, который мы автоматизируем</div>
+      </div>
+    </div>
+    <p class="trust-quote reveal reveal-delay-3">Мы не просто учим произносить звуки или считать — мы учим мозг работать с информацией по проверенным научным лекалам. Мы автоматизируем классические педагогические приёмы, делая их доступными каждому. Все вариации подсказок проверены реальными учителями.</p>
+  </div>
+</section>
+
+<footer id="footer" class="footer">
+  <div class="container">
+    <h2 class="reveal">Станьте частью проекта</h2>
+    <p class="subtitle reveal reveal-delay-1">Мы постоянно улучшаем наши алгоритмы. Оформите доступ к текущим урокам и помогите нам создавать новые. От собранной суммы напрямую зависит количество и качество создаваемых занятий.</p>
+    <div class="footer-cta reveal reveal-delay-2">
+      <a href="#" class="btn btn-primary">КУПИТЬ ДОСТУП К ФЛАГМАНУ</a>
+      <a href="#" class="btn btn-glow">ПОДДЕРЖАТЬ ПРОЕКТ</a>
+    </div>
+
+    <div class="footer-form reveal reveal-delay-3">
+      <h3>Не нашли подходящий тренажёр? Подпишитесь на новости</h3>
+      <form class="footer-form-row" onsubmit="event.preventDefault();alert('Спасибо! Мы сообщим вам о выходе новых уроков.');this.reset()">
+        <input type="email" placeholder="Ваш email" required>
+        <button type="submit" class="btn btn-primary btn-sm">ПОДПИСАТЬСЯ</button>
+      </form>
+    </div>
+
+    <div class="footer-bottom">
+      Говорящие Уроки &copy; 2026 &mdash; Платформа интерактивного наставничества
+    </div>
+  </div>
+</footer>
+
+<script>
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
